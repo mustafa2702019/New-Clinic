@@ -182,7 +182,11 @@ export function Revenue() {
       toast.success('تم حذف الطبيب بنجاح');
     }
   };
-
+// Inside your delete function (in the hook or context)
+const deleteTransaction = (id) => {
+  const updated = transactions.filter(t => t.id !== id);
+  setTransactions(updated); // triggers re-render
+};
   return (
     <div className="p-4 lg:p-6 space-y-6 pt-20 lg:pt-6">
       {/* Header */}
